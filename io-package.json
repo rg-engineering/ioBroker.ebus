@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "ebus",
-    "version": "4.0.5",
+    "version": "4.0.6",
     "news": {
+      "4.0.6": {
+        "en": "Update dependencies",
+        "de": "Abhängigkeiten updaten",
+        "ru": "Обновить зависимости",
+        "pt": "Atualizar dependências",
+        "nl": "Afhankelijkheden bijwerken",
+        "fr": "Mettre à jour les dépendances",
+        "it": "Aggiorna dipendenze",
+        "es": "Actualizar dependencias",
+        "pl": "Zaktualizuj zależności",
+        "uk": "Оновлення залежностей",
+        "zh-cn": "更新依赖关系"
+      },
       "4.0.5": {
         "en": "Update dependencies",
         "de": "Abhängigkeiten updaten",
@@ -80,19 +93,6 @@
         "pl": ": uniknąć wyjątku, zgłaszane przez wartownika\naktualizacja zależności + zmiany w oparciu o sprawdzacz adaptera\nzob. numer # 497: wsparcie ebusd 26.1",
         "uk": ": уникнути винятків, повідомляється відправником\nоновлення залежності + зміни на основі перевірки адаптера\nпереглянути номер #497: підтримка ebusd 26.1",
         "zh-cn": ":避免例外,由哨兵报告\n根据适配器检查器更新依赖性+变化\n见问题497:支持ebusd 26.1"
-      },
-      "3.7.0": {
-        "en": "issue #469: telnet connection overworked, promise-socket removed",
-        "de": "ausgabe #469: telnet-verbindung überbearbeitet, versprechen-socket entfernt",
-        "ru": "проблема no 469: перегруженное соединение с сетью telnet, удаленное сокет-обещание",
-        "pt": "problema #469: conexão telnet overworked, promessa-socket removido",
-        "nl": "nummer #469: telnetverbinding overwerkt, belofte-socket verwijderd",
-        "fr": "numéro 469: connexion telnet surchargée, promesse-socket supprimée",
-        "it": "numero #469: connessione telnet overworked, promessa-socket rimosso",
-        "es": "cuestión #469: conexión de telnet superada, promesa-socket eliminado",
-        "pl": "numer # 469: przepracowane połączenie telnet, usunięte gniazdo",
-        "uk": "problem #469: перероблено зв'язку телнет, вилучено обіцянку",
-        "zh-cn": "第469期: 电话网连接超负荷工作, 承诺口袋被移除"
       }
     },
     "titleLang": {
