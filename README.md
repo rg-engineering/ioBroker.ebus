@@ -76,6 +76,10 @@ in /opt/iobroker/node_modules/iobroker.ebus/lib/scripts you can find a scripts t
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+* (René) Update dependencies
+
 ### 4.0.5 (2026-09-12)
 * (René) Update dependencies
 

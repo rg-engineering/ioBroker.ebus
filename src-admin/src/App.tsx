@@ -1,10 +1,10 @@
+/* eslint-disable prettier/prettier */
 /* eslint-disable prefer-template */
 /* eslint-disable quote-props */
-/* eslint-disable prettier/prettier */
 import React from 'react';
 import { ThemeProvider, StyledEngineProvider } from '@mui/material/styles';
 
-import { AppBar, Tabs, Tab } from '@mui/material';
+import { AppBar, Tabs, Tab, CssBaseline } from '@mui/material';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
@@ -19,6 +19,7 @@ import {
     type GenericAppProps,
     type GenericAppState,
     AdminConnection,
+    ScrollbarStyles
 } from '@iobroker/gui-components';
 
 
@@ -46,7 +47,9 @@ import zhCnLang from './i18n/zh-cn.json';
 
 import type { ebusAdapterConfig } from "./types";
 
-
+function isModernTheme(theme: IobTheme): boolean {
+    return theme.name === 'modernLight' || theme.name === 'modernDark';
+}
 
 const styles: Record<string, any> = {
     tabContent: {
@@ -59,12 +62,13 @@ const styles: Record<string, any> = {
         height: 'calc(100% - 64px - 48px - 20px - 38px)',
         overflow: 'auto',
     },
-    selected: (theme: IobTheme): React.CSSProperties => ({
-        color: theme.palette.mode === 'dark' ? undefined : '#FFF !important',
-    }),
-    indicator: (theme: IobTheme): React.CSSProperties => ({
-        backgroundColor: theme.palette.mode === 'dark' ? theme.palette.secondary.main : '#FFF',
-    }),
+    // The modern themes have a white (paper) AppBar and color the active tab themselves.
+    selected: (theme: IobTheme): React.CSSProperties =>
+        isModernTheme(theme) ? {} : { color: theme.palette.mode === 'dark' ? undefined : '#FFF !important' },
+    indicator: (theme: IobTheme): React.CSSProperties =>
+        isModernTheme(theme)
+            ? {}
+            : { backgroundColor: theme.palette.mode === 'dark' ? theme.palette.secondary.main : '#FFF' },
 };
 
 
@@ -107,7 +111,7 @@ interface AppState extends GenericAppState {
 
 class App extends GenericApp<GenericAppProps, AppState> {
 
-    private uploadInputRef: React.RefObject<HTMLInputElement>;
+    private uploadInputRef: React.RefObject<HTMLInputElement | null> = React.createRef<HTMLInputElement>();
 
     keys: string[] = [];
 
@@ -377,7 +381,11 @@ class App extends GenericApp<GenericAppProps, AppState> {
             return (
                 <StyledEngineProvider injectFirst>
                     <ThemeProvider theme={this.state.theme}>
-                        <Loader themeType={this.state.themeType} />
+                        <CssBaseline />
+                        <Loader
+                            themeType={this.state.themeType}
+                            backgroundColor={this.state.theme.palette.background.default}
+                        />
                     </ThemeProvider>
                 </StyledEngineProvider>
             );
@@ -386,6 +394,8 @@ class App extends GenericApp<GenericAppProps, AppState> {
         return (
             <StyledEngineProvider injectFirst>
                 <ThemeProvider theme={this.state.theme}>
+                    <CssBaseline />
+                    <ScrollbarStyles theme={this.state.theme} />
                     <div
                         className="App"
                         style={{
@@ -402,10 +412,12 @@ class App extends GenericApp<GenericAppProps, AppState> {
                             onChange={this.onUploadChange}
                         />
 
-                        <AppBar position="static">
-                            <Box display="flex" alignItems="center" justifyContent="space-between">
-
+                        <AppBar
+                            position="static"
+                            sx={{ flexDirection: 'row', alignItems: 'center' }}
+                        >
                             <Tabs
+                                sx={{ flexGrow: 1, minWidth: 0, '&.Mui-indicator': styles.indicator }}
                                 indicatorColor="secondary"
                                 value={this.state.selectedTab || tabs[0].name}
                                 onChange={(_e, value) => {
@@ -414,7 +426,6 @@ class App extends GenericApp<GenericAppProps, AppState> {
                                 }}
                                 variant="scrollable"
                                 scrollButtons="auto"
-                                sx={{ '&.Mui-indicator': styles.indicator }}
                             >
                                 {tabs.map(tab => (
                                     <Tab
@@ -437,7 +448,7 @@ class App extends GenericApp<GenericAppProps, AppState> {
                                 ))}
                             </Tabs>
 
-                            <Box display="flex" alignItems="center" pr={1}>
+                            <Box sx={{ display: "flex", alignItems: "center", pr: 1 }}>
                                 <Tooltip title={I18n.t('Download configuration')}>
                                     <IconButton
                                         color="inherit"
@@ -459,17 +470,30 @@ class App extends GenericApp<GenericAppProps, AppState> {
                                     </IconButton>
                                 </Tooltip>
                             </Box>
-                        </Box>
+
+
+
                         </AppBar>
                         <div style={this.isIFrame ? styles.tabContentIFrame : styles.tabContent}>
-                            {this.renderTab()}
+                            <div
+                                // a new key on every tab change plays the animation again
+                                key={this.state.selectedTab || tabs[0].name}
+                                className="ebus-tab-enter"
+                            >
+                                {this.renderTab()}
+                            </div>
                         </div>
+
                         {this.renderError()}
                         {this.renderSaveCloseButtons()}
                     </div>
                 </ThemeProvider>
             </StyledEngineProvider>
         );
+
+
+
+        
     }
 }
 
