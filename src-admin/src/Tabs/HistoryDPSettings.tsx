@@ -2,20 +2,19 @@
 /* eslint-disable quote-props */
 /* eslint-disable prettier/prettier */
 import React, { useCallback } from 'react';
-import type {
-    AdminConnection,
-    IobTheme,
-    ThemeName,
-    ThemeType
+import {
+    I18n,
+    type AdminConnection,
+    type IobTheme,
+    type ThemeName,
+    type ThemeType,
 } from '@iobroker/gui-components';
-
-import { I18n } from '@iobroker/gui-components';
 
 import type { ebusAdapterConfig, SettingDP } from "../types";
 
 import {
     Box,
-    TextField,
+    Typography,
 } from '@mui/material';
 //import AddIcon from '@mui/icons-material/Add';
 //import DeleteIcon from '@mui/icons-material/Delete';
@@ -85,43 +84,14 @@ export default function HistoryDPSettings(props: SettingsProps): React.JSX.Eleme
                     theme={props.theme}
                 />
 
-                <TextField
-                    label={I18n.t('hint_ebusd_history')}
-                    value={I18n.t('hint_ebusd_history')}
-                    InputProps={{
-                        readOnly: true,
-                        disableUnderline: true,
-                        style: {
-                            fontSize: '0.85rem',
-                            width: '100%',
-                            border: 'none',
-                            background: 'transparent',
-                            padding: 0,
-                        },
-                    }}
-                    variant="standard"
-                    fullWidth
-                    InputLabelProps={{
-                        shrink: false,
-                        style: { display: 'none' },
-                    }}
-                    sx={{
-                        '& .MuiInputBase-root': {
-                            border: 'none',
-                            fontSize: '0.85rem',
-                            width: '100%',
-                            background: 'transparent',
-                            padding: 0,
-                        },
-                        '& .MuiInputBase-input': {
-                            border: 'none',
-                            fontSize: '0.85rem',
-                            width: '100%',
-                            background: 'transparent',
-                            padding: 0,
-                        },
-                    }}
-                />
+                <Typography
+                    component="p"
+                    variant="body2"
+                    color="text.secondary"
+                    sx={{ my: 1, whiteSpace: 'pre-line' }}
+                >
+                    {I18n.t('hint_ebusd_history')}
+                </Typography>
 
                 <DP_table
                     settingName={I18n.t('history DPs')}

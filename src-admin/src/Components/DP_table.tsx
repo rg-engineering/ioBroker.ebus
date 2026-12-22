@@ -9,6 +9,7 @@ import {
     TableBody,
     TableRow,
     TableCell,
+    TableContainer,
     Checkbox,
     TextField,
     IconButton,
@@ -16,8 +17,7 @@ import {
 } from '@mui/material';
 
 import { Delete as DeleteIcon, Add as AddIcon } from '@mui/icons-material';
-import { I18n } from '@iobroker/gui-components';
-import type { AdminConnection, IobTheme, ThemeName, ThemeType } from '@iobroker/gui-components';
+import { I18n, type AdminConnection, type IobTheme, type ThemeName, type ThemeType } from '@iobroker/gui-components';
 //import SelectOID from './SelectOID';
 
 import type {SettingDP } from "../types";
@@ -55,77 +55,87 @@ export default function SettingActorsTable(props: Props): React.JSX.Element {
                 </Tooltip>
             </div>
 
-            <Table size="small">
-                <TableHead>
-                    <TableRow>
-                        {useAllColumns && <TableCell>{I18n.t('active')}</TableCell>}
-                        {useAllColumns && <TableCell>{I18n.t('circuit')}</TableCell>}
-                        <TableCell>{I18n.t('name')}</TableCell>
-                        {useAllColumns && <TableCell>{I18n.t('parameter')}</TableCell>}
-                        <TableCell>{I18n.t('actions')}</TableCell>
-
-                    </TableRow>
-                </TableHead>
-                <TableBody>
-                    {settings.length === 0 ? (
+            <TableContainer sx={{ width: '100%', overflowX: 'auto' }}>
+                <Table
+                    size="small"
+                    sx={{
+                        '& .MuiTableCell-head': {
+                            color: 'text.secondary',
+                            fontWeight: 600,
+                            whiteSpace: 'nowrap',
+                        },
+                        '& .MuiTableCell-root': { py: 0.75 },
+                    }}
+                >
+                    <TableHead>
                         <TableRow>
-                            <TableCell colSpan={colCount} style={{ fontStyle: 'italic' }}>{I18n.t('nothing configured')}</TableCell>
+                            {useAllColumns && <TableCell>{I18n.t('active')}</TableCell>}
+                            {useAllColumns && <TableCell>{I18n.t('circuit')}</TableCell>}
+                            <TableCell>{I18n.t('name')}</TableCell>
+                            {useAllColumns && <TableCell>{I18n.t('parameter')}</TableCell>}
+                            <TableCell>{I18n.t('actions')}</TableCell>
                         </TableRow>
-                    ) : settings.map((t, idx) => (
-                        <TableRow key={idx}>
-                            {useAllColumns && (
-                                <TableCell>
-                                    <Checkbox
-                                        checked={!!t.active}
-                                        onChange={(e) => onUpdate(idx, 'active', e.target.checked)}
-                                    />
-
-
-                                </TableCell>)}
-
-                            {useAllColumns && (
+                    </TableHead>
+                    <TableBody>
+                        {settings.length === 0 ? (
+                            <TableRow>
+                                <TableCell colSpan={colCount} style={{ fontStyle: 'italic' }}>
+                                    {I18n.t('nothing configured')}
+                                </TableCell>
+                            </TableRow>
+                        ) : settings.map((t, idx) => (
+                            <TableRow key={idx}>
+                                {useAllColumns && (
+                                    <TableCell>
+                                        <Checkbox
+                                            checked={!!t.active}
+                                            onChange={e => onUpdate(idx, 'active', e.target.checked)}
+                                        />
+                                    </TableCell>
+                                )}
+                                {useAllColumns && (
+                                    <TableCell>
+                                        <TextField
+                                            fullWidth
+                                            value={t.circuit}
+                                            onChange={e => onUpdate(idx, 'circuit', e.target.value)}
+                                            variant="standard"
+                                            placeholder={I18n.t('circuit')}
+                                        />
+                                    </TableCell>
+                                )}
                                 <TableCell>
                                     <TextField
                                         fullWidth
-                                        value={t.circuit}
-                                        onChange={(e) => onUpdate(idx, 'circuit', e.target.value)}
+                                        value={t.name}
+                                        onChange={e => onUpdate(idx, 'name', e.target.value)}
                                         variant="standard"
-                                        placeholder={I18n.t('circuit')}
+                                        placeholder={I18n.t('name')}
                                     />
-                                </TableCell>)}
-
-                            <TableCell>
-                                <TextField
-                                    fullWidth
-                                    value={t.name}
-                                    onChange={(e) => onUpdate(idx, 'name', e.target.value)}
-                                    variant="standard"
-                                    placeholder={I18n.t('name')}
-                                />
-                            </TableCell>
-
-                            {useAllColumns && (
+                                </TableCell>
+                                {useAllColumns && (
+                                    <TableCell>
+                                        <TextField
+                                            fullWidth
+                                            value={t.parameter}
+                                            onChange={e => onUpdate(idx, 'parameter', e.target.value)}
+                                            variant="standard"
+                                            placeholder={I18n.t('parameter')}
+                                        />
+                                    </TableCell>
+                                )}
                                 <TableCell>
-                                    <TextField
-                                        fullWidth
-                                        value={t.parameter}
-                                        onChange={(e) => onUpdate(idx, 'parameter', e.target.value)}
-                                        variant="standard"
-                                        placeholder={I18n.t('parameter')}
-                                    />
-                                </TableCell>)}
-                            <TableCell>
-                                <Tooltip title={I18n.t('Delete datapoint')}>
-                                    <IconButton size="small" onClick={() => onRemove(idx)}>
-                                        <DeleteIcon />
-                                    </IconButton>
-                                </Tooltip>
-                            </TableCell>
-
-                        </TableRow>
-                    ))}
-                </TableBody>
-            </Table>
+                                    <Tooltip title={I18n.t('Delete datapoint')}>
+                                        <IconButton size="small" onClick={() => onRemove(idx)}>
+                                            <DeleteIcon />
+                                        </IconButton>
+                                    </Tooltip>
+                                </TableCell>
+                            </TableRow>
+                        ))}
+                    </TableBody>
+                </Table>
+            </TableContainer>
         </div>
     );
 }
