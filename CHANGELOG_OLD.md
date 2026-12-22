@@ -1,9 +1,12 @@
 # Older changes
+## 4.0.2 (2026-04-11)
+* (René): bug fix see issue #513: under some conditions admin page was not available
+
+
 ## 4.0.1 (2026-04-06)
 * (René): admin rewitten based on react
 * (René): see issue #470: table of polled datapoints can now be filled from existing datapoints in ebusd again
 * (René): adapter rewritten in typescript
-
 
 ## 3.8.0 (2026-03-17)
 * (René): avoid exception, reported by sentry

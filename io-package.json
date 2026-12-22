@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "ebus",
-    "version": "4.0.6",
+    "version": "4.0.7",
     "news": {
+      "4.0.7": {
+        "en": "Improve admin UI theme compatibility and visibility for tabs, hints, tables, and scrollbars.\nCorrect the ebusd settings adapter name and remove the unused tab animation wrapper.",
+        "de": "Verbessern Sie das Admin-UI-Thema und die Sichtbarkeit von Tabs, Hints und Scrollbars.\nKorrigieren Sie den Namen des ebusd Adapters und entfernen Sie den Tab-Animationswrapper.",
+        "ru": "Улучшите совместимость тем пользовательского интерфейса администратора и улучшите видимость вкладок, подсказок, таблиц и полос прокрутки.\nИсправьте имя адаптера настроек ebusd и удалите неиспользуемую оболочку анимации вкладок.",
+        "pt": "Melhore a compatibilidade e visibilidade do tema Admin UI para guias, dicas e barras de rolagem.\nCorrija o nome do adaptador ebusd e remova o invólucro de animação de guia não usado.",
+        "nl": "Verbeter de compatibiliteit met thema's voor beheerders en de zichtbaarheid van tabbladen, hints, tabellen en schuifbalken.\nCorrigeer de naam van de adapter voor de ebusd-instellingen en verwijder de ongebruikte tabanimatiewrapper.",
+        "fr": "Améliorez la compatibilité des thèmes et la visibilité des onglets, des conseils, des tableaux et des barres de défilement.\nCorrigez le nom de l'adaptateur ebusd et supprimez le wrapper d'animation des onglets inutilisé.",
+        "it": "Migliora la compatibilità e la visibilità del tema admin UI per tab, hint, tabelle e scrollbar.\nCorregga il nome dell'adattatore ebusd e rimuova il wrapper inutilizzato.",
+        "es": "Mejore la compatibilidad y visibilidad de los temas de la UI de administrador para pestañas, tablas y barras de desplazamiento.\nCorrija el nombre del adaptador de ajustes de ebusd y quite el contenedor Tab Animation sin usar.",
+        "pl": "Popraw kompatybilność i widoczność motywu interfejsu administratora dla kart, wskazówek, tabel i pasków przewijania.\nPopraw nazwę adaptera ustawień ebusd i usuń nieużywane opakowanie animacji kart.",
+        "uk": "Покращити сумісність теми інтерфейсу адміністратора та видимість для вкладок, підказок, таблиць та смуг прокрутки.\nВиправте ім'я адаптера параметрів ebusd та видаліть невикористану обгортку анімації вкладки.",
+        "zh-cn": "提高管理界面主题兼容性以及选项卡、提示、表格和滚动条的可见性。\n更正 ebusd 设置适配器名称并移除未使用的选项卡动画包装器。"
+      },
       "4.0.6": {
         "en": "Update dependencies",
         "de": "Abhängigkeiten updaten",
@@ -80,19 +93,6 @@
         "pl": ": admin rewitten na podstawie reakcji\n: see issue # 470: table of polled datapoints can be filled from existing datapoints in ebusd again\n: adapter przepisywany na maszynie",
         "uk": ": admin rewitten на основі реагації\n: переглянути проблему #470: таблицю точок даних, що запилюються, тепер можна заповнювати з наявних точок даних в ебусі знову\n: перезапис адаптера в форматі",
         "zh-cn": ": 基于反应的治理重裁\n: 参见第470期: 民意调查数据点表现在可以从ebusd中的现有数据点再次填充\n: 适配器重写为字体"
-      },
-      "3.8.0": {
-        "en": ": avoid exception, reported by sentry\nupdate dependencies + changes based on adapter checker\nsee issue #497: support of ebusd 26.1",
-        "de": ": vermeidung von ausnahmen, von der sendung gemeldet\naktualisierung abhängigkeiten + änderungen basierend auf adapter-checker\nsiehe ausgabe #497: unterstützung von ebusd 26.1",
-        "ru": "избегайте исключений, о которых сообщает часовой\nзависимости обновления + изменения на основе проверки адаптера\nсм. выпуск #497: поддержка ebusd 26.1",
-        "pt": ": evitar exceção, reportada por sentinela\natualizar dependências + alterações com base no verificador de adaptadores\nver número 497: apoio do ebusd 26.1",
-        "nl": ": uitzondering vermijden, gemeld door de wachtdienst\nupdate afhankelijkheden + wijzigingen op basis van adaptercontrole\nzie nummer #497: ondersteuning van ebusd 26.1",
-        "fr": ": éviter l'exception, rapportée par sentinelle\nmettre à jour les dépendances + les changements basés sur le vérificateur d'adaptateur\nvoir numéro 497: soutien de l'ebusd 26.1",
-        "it": ": evitare eccezioni, riportate dalla sentinella\naggiornamento dipendenze + modifiche in base all'adattatore checker\nvedi numero #497: supporto di ebusd 26.1",
-        "es": ": evitar la excepción, reportada por centinela\ndependencias de actualización + cambios basados en el control de adaptador\nver número #497: soporte de ebusd 26.1",
-        "pl": ": uniknąć wyjątku, zgłaszane przez wartownika\naktualizacja zależności + zmiany w oparciu o sprawdzacz adaptera\nzob. numer # 497: wsparcie ebusd 26.1",
-        "uk": ": уникнути винятків, повідомляється відправником\nоновлення залежності + зміни на основі перевірки адаптера\nпереглянути номер #497: підтримка ebusd 26.1",
-        "zh-cn": ":避免例外,由哨兵报告\n根据适配器检查器更新依赖性+变化\n见问题497:支持ebusd 26.1"
       }
     },
     "titleLang": {
